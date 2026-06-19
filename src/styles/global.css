@@ -1,0 +1,99 @@
+:root {
+  --primary-color: #f7a6b5; /* Light pink */
+  --primary-dark: #e58a9b;
+  --bg-color: #fcf9f9;
+  --text-dark: #333333;
+  --text-gray: #666666;
+  --white: #ffffff;
+  --button-dark: #1a1a1a;
+  --button-dark-hover: #000000;
+  
+  --font-main: 'Montserrat', sans-serif;
+  --font-accent: 'Playfair Display', serif;
+  --font-script: 'Caveat', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--button-dark);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 18px 40px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  gap: 10px;
+}
+
+.btn:hover {
+  background-color: var(--button-dark-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-pink {
+  background-color: var(--primary-color);
+}
+
+.btn-pink:hover {
+  background-color: var(--primary-dark);
+  box-shadow: 0 10px 20px rgba(247, 166, 181, 0.3);
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+.section-title span {
+  color: var(--primary-color);
+}
+
+.script-text {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: var(--text-dark);
+}

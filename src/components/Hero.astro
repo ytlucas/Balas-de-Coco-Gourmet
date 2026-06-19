@@ -1,0 +1,192 @@
+---
+import '../styles/global.css';
+---
+
+<header class="hero-section">
+  <div class="top-tag">
+    <span class="heart-icon">♥</span> CURSO COMPLETO • PASSO A PASSO
+  </div>
+  
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span class="highlight">Bala de Coco Gourmet:</span><br/>
+      Transforme sua Paixão em Lucro!
+    </h1>
+    
+    <p class="hero-subtitle">
+      Aprenda a fazer as <strong>BALAS DE COCO MAIS CREMOSAS E LUCRATIVAS</strong><br/>
+      do mercado e conquiste sua independência financeira.
+    </p>
+
+    <div class="hero-image-wrapper">
+      <img src="/hero-bg.png" alt="Balas de Coco Gourmet" class="hero-image" />
+      
+      <div class="floating-badge">
+        <span class="script-text">A Bala que</span><br/>
+        <span class="script-text">Virou Tendência</span><br/>
+        <span class="script-text highlight-script">em 2026!</span><br/>
+        <span class="heart-doodle">♡</span>
+      </div>
+    </div>
+
+    <div class="cta-wrapper">
+      <a href="#checkout" class="btn btn-main">
+        <svg xmlns="http://www.w3.org/0000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lock-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        QUERO COMEÇAR A FATURAR AGORA!
+      </a>
+      <p class="secure-text">
+        <svg xmlns="http://www.w3.org/0000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Compra 100% Segura | Acesso Imediato
+      </p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e8 100%);
+    padding: 20px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .top-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(247, 166, 181, 0.2);
+    color: var(--primary-dark);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  .heart-icon {
+    color: var(--primary-dark);
+  }
+
+  .hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  .hero-title .highlight {
+    color: var(--primary-dark);
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-subtitle strong {
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+    margin: 0 auto 50px;
+    max-width: 700px;
+  }
+
+  .hero-image {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  .floating-badge {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(5deg);
+    text-align: right;
+    line-height: 1.2;
+    z-index: 10;
+  }
+
+  .floating-badge .script-text {
+    font-size: 2.8rem;
+    color: #555;
+  }
+
+  .floating-badge .highlight-script {
+    color: var(--primary-dark);
+  }
+
+  .heart-doodle {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    display: block;
+    margin-top: 10px;
+  }
+
+  .cta-wrapper {
+    margin-top: -30px;
+    position: relative;
+    z-index: 20;
+  }
+
+  .btn-main {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 20px 50px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .btn-main:hover {
+    background-color: #000;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+
+  .secure-text {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.2rem;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+    }
+    .floating-badge {
+      position: static;
+      transform: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .cta-wrapper {
+      margin-top: 20px;
+    }
+    .btn-main {
+      padding: 15px 20px;
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,207 @@
+---
+const faqs = [
+  {
+    q: "O curso é para iniciantes?",
+    a: "Sim, o curso foi desenhado do absoluto zero para que qualquer pessoa consiga aprender e faturar."
+  },
+  {
+    q: "Por quanto tempo tenho acesso?",
+    a: "O acesso é vitalício. Você pode assistir quando e onde quiser."
+  },
+  {
+    q: "Como recebo o curso?",
+    a: "Você receberá o acesso no seu e-mail assim que o pagamento for confirmado."
+  },
+  {
+    q: "Posso assistir pelo celular?",
+    a: "Sim! A plataforma é totalmente otimizada para assistir pelo celular, tablet ou computador."
+  },
+  {
+    q: "Preciso de muitos ingredientes?",
+    a: "Não, os ingredientes são fáceis de encontrar e a receita base é muito simples e econômica."
+  }
+];
+---
+
+<section class="guarantee-faq-section container">
+  <div class="guarantee-faq-wrapper">
+    
+    <div class="guarantee-box">
+      <div class="badge-wrapper">
+        <div class="guarantee-badge">
+          <span>GARANTIA</span>
+          <strong>7 DIAS</strong>
+          <small>INCONDICIONAL</small>
+        </div>
+      </div>
+      <div class="guarantee-text">
+        <h3>Satisfação Garantida!</h3>
+        <p>Você tem 7 dias para testar o curso. Se não ficar satisfeita, devolvemos <strong>100% do seu dinheiro</strong>. Sem perguntas, sem burocracia.</p>
+        <span class="heart-doodle">♡</span>
+      </div>
+    </div>
+
+    <div class="faq-box">
+      <h2 class="faq-title">Perguntas <span>Frequentes</span></h2>
+      <div class="faq-accordion">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-question">
+              {faq.q}
+              <svg class="chevron" xmlns="http://www.w3.org/0000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .guarantee-faq-section {
+    padding: 60px 20px 80px;
+  }
+
+  .guarantee-faq-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    background: #fcf9f9;
+  }
+
+  .guarantee-box {
+    flex: 1 1 300px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .guarantee-badge {
+    background-color: var(--primary-color);
+    color: #fff;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(247, 166, 181, 0.4);
+    border: 4px dashed #fff;
+    outline: 4px solid var(--primary-color);
+    outline-offset: -8px;
+    transform: rotate(-10deg);
+  }
+
+  .guarantee-badge span {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .guarantee-badge strong {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 5px 0;
+  }
+
+  .guarantee-badge small {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .guarantee-text h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+  }
+
+  .guarantee-text p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+  }
+
+  .heart-doodle {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+  }
+
+  .faq-box {
+    flex: 1 1 400px;
+  }
+
+  .faq-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .faq-title span {
+    color: var(--primary-color);
+  }
+
+  .faq-item {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    padding: 15px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question:hover {
+    color: var(--primary-dark);
+  }
+
+  .chevron {
+    transition: transform 0.3s ease;
+  }
+
+  details[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 0 20px;
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .guarantee-box {
+      flex-direction: column;
+      text-align: center;
+      gap: 20px;
+    }
+    .heart-doodle {
+      text-align: center;
+    }
+  }
+</style>

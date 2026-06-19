@@ -1,0 +1,355 @@
+---
+const bonuses = [
+  {
+    title: "E-book de Embalagens",
+    text: "Dicas de embalagens que valorizam suas balas e encantam clientes.",
+    image: "/bonus.png"
+  },
+  {
+    title: "Apostila de Precificação",
+    text: "Aprenda a calcular preços corretos e aumentar seu lucro.",
+    image: "/bonus.png"
+  },
+  {
+    title: "Receitas Bônus",
+    text: "Sabores exclusivos para você surpreender ainda mais seus clientes.",
+    image: "/bonus.png"
+  },
+  {
+    title: "Grupo VIP de Alunas",
+    text: "Troque experiências, tire dúvidas e receba conteúdos exclusivos.",
+    image: "/bonus.png"
+  }
+];
+---
+
+<section class="bonuses-section container">
+  <h2 class="section-title text-center">
+    <span>Bônus</span> Exclusivos para Alunas! 🎁
+  </h2>
+  
+  <div class="bonuses-grid">
+    {bonuses.map((bonus) => (
+      <div class="bonus-card">
+        <div class="bonus-tag">BÔNUS</div>
+        <img src={bonus.image} alt={bonus.title} class="bonus-img" />
+        <h3 class="bonus-title">{bonus.title}</h3>
+        <p class="bonus-text">{bonus.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="pricing-cards-container">
+    <!-- Card Simples -->
+    <div class="pricing-card card-simples">
+      <div class="card-pill pill-outline">Kit Simples</div>
+      
+      <ul class="features-list">
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Receita Base Inédita</li>
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Acesso vitalício</li>
+      </ul>
+
+      <div class="card-price-block">
+        <p class="old-price">De R$ 97,00 por apenas</p>
+        <p class="new-price">R$ <strong>37,00</strong></p>
+      </div>
+
+      <a href="#checkout-simples" class="btn-card btn-outline">QUERO O KIT SIMPLES</a>
+      
+      <div class="secure-badges">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Compra Segura</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Satisfação Garantida</span>
+      </div>
+    </div>
+
+    <!-- Card Completo -->
+    <div class="pricing-card card-completo">
+      <div class="card-pill pill-small">O MAIS VENDIDO</div>
+      <div class="card-pill pill-solid">KIT COMPLETO</div>
+      
+      <ul class="features-list">
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Receita Base Inédita</li>
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Acesso vitalício</li>
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Bônus 01:</strong> E-book Embalagens <span class="strike">R$ 29,90</span></li>
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Bônus 02:</strong> Precificação <span class="strike">R$ 19,90</span></li>
+        <li><svg width="18" height="18" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <strong>Bônus 03:</strong> Grupo VIP <span class="strike">R$ 49,90</span></li>
+      </ul>
+
+      <div class="card-price-block">
+        <p class="old-price">De R$ 196,70 por apenas</p>
+        <p class="new-price">R$ <strong>47,00</strong></p>
+      </div>
+
+      <a href="#checkout-completo" class="btn-card btn-solid">QUERO O KIT COMPLETO</a>
+      
+      <div class="secure-badges">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Compra Segura</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Satisfação Garantida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bonuses-section {
+    padding: 80px 20px;
+  }
+
+  .bonuses-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    margin-bottom: 60px;
+  }
+
+  .bonus-card {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 30px 20px 20px;
+    flex: 1 1 220px;
+    max-width: 280px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .bonus-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  }
+
+  .bonus-tag {
+    position: absolute;
+    top: 15px;
+    left: -10px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(247, 166, 181, 0.4);
+  }
+
+  .bonus-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .bonus-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .bonus-text {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+  }
+
+  /* Pricing Cards Section */
+  .pricing-cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pricing-card {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 16px;
+    padding: 40px 30px 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+  }
+
+  .card-simples {
+    max-width: 380px;
+    transform: scale(0.95);
+  }
+
+  .card-completo {
+    max-width: 420px;
+    border-width: 3px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-pill {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+
+  .pill-outline {
+    border: 2px solid #000;
+    color: #000;
+  }
+
+  .pill-solid {
+    background: #000;
+    color: #fff;
+    padding: 10px 25px;
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .pill-small {
+    border: 2px solid #000;
+    color: #000;
+    font-size: 0.7rem;
+    padding: 4px 15px;
+    margin-bottom: 8px;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    width: 100%;
+    text-align: left;
+  }
+
+  .features-list li {
+    font-size: 0.95rem;
+    color: #333;
+    padding: 12px 0;
+    border-bottom: 1px solid #eaeaea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .features-list li:last-child {
+    border-bottom: none;
+  }
+
+  .check-icon {
+    width: 16px;
+    height: 16px;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .strike {
+    text-decoration: line-through;
+    color: #e53e3e;
+    font-size: 0.85rem;
+    margin-left: 5px;
+  }
+
+  .card-price-block {
+    margin-bottom: 25px;
+    margin-top: auto;
+  }
+
+  .old-price {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0 0 5px 0;
+  }
+
+  .new-price {
+    font-size: 1.5rem;
+    color: #000;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .new-price strong {
+    font-size: 3rem;
+    font-weight: 900;
+  }
+
+  .btn-card {
+    display: inline-block;
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+  }
+
+  .btn-outline:hover {
+    background: #f5f5f5;
+  }
+
+  .btn-solid {
+    background: #000;
+    color: #fff;
+    border: 2px solid #000;
+  }
+
+  .btn-solid:hover {
+    background: #222;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+
+  .secure-badges {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .secure-badges span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .secure-badges svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (max-width: 768px) {
+    .pricing-cards-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card-simples {
+      transform: scale(1);
+    }
+    .pricing-card {
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+const benefits = [
+  {
+    icon: `<svg xmlns="http://www.w3.org/0000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e58a9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>`,
+    title: "Alta Lucratividade",
+    text: "Custo baixo e venda com alto lucro."
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/0000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e58a9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line><polyline points="2 10 12 2 22 10"></polyline></svg>`,
+    title: "Tendência em 2026",
+    text: "Produto em alta demanda o ano todo."
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/0000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e58a9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path><line x1="6" y1="17" x2="18" y2="17"></line></svg>`,
+    title: "Receitas Testadas",
+    text: "Fáceis de fazer, deliciosas e irresistíveis."
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/0000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e58a9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><polygon points="10 8 16 10 10 12 10 8"></polygon><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+    title: "Aulas 100% Práticas",
+    text: "Vídeos passo a passo explicativos."
+  },
+  {
+    icon: `<svg xmlns="http://www.w3.org/0000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e58a9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+    title: "Suporte Especializado",
+    text: "Tire dúvidas e tenha apoio sempre que precisar."
+  }
+];
+---
+
+<section class="benefits-section container">
+  <h2 class="section-title text-center">
+    Por que fazer o curso <span>Bala de Coco Gourmet</span>?
+  </h2>
+  
+  <div class="benefits-grid">
+    {benefits.map((item) => (
+      <div class="benefit-card">
+        <div class="icon-circle" set:html={item.icon}></div>
+        <h3 class="benefit-title">{item.title}</h3>
+        <p class="benefit-text">{item.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .benefits-section {
+    padding: 60px 20px;
+  }
+
+  .benefits-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+  }
+
+  .benefit-card {
+    flex: 1 1 180px;
+    max-width: 220px;
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #fff5f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 2px solid #ffe4e8;
+  }
+
+  .benefit-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .benefit-text {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .benefits-grid {
+      gap: 20px;
+    }
+    .benefit-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+  }
+</style>
