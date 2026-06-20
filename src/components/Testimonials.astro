@@ -3,20 +3,28 @@ const socialProofs = [
   "/provaSocial1.png",
   "/provaSocial2.png",
   "/provaSocial3.png",
-  "/provaSocial4.png"
+  "/provaSocial4.png",
+  "/provaSocial5.png",
+  "/provaSocial6.png",
+  "/provaSocial7.png"
 ];
+
+// Duplicate the array to create a seamless infinite loop
+const marqueeProofs = [...socialProofs, ...socialProofs];
 ---
 
-<section class="testimonials-section">
+<section class="testimonials-section" id="social-proofs">
   <div class="container">
     <h2 class="section-title text-center">
       Quem já começou, <span>aprova!</span> <span class="heart-doodle">♡</span>
     </h2>
     
-    <div class="social-proof-carousel">
-      {socialProofs.map((img) => (
-        <img src={img} alt="Prova Social" class="social-proof-img" loading="lazy" />
-      ))}
+    <div class="social-proof-marquee-container">
+      <div class="social-proof-track">
+        {marqueeProofs.map((img, index) => (
+          <img src={img} alt={`Prova Social ${index + 1}`} class="social-proof-img" loading="lazy" />
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -25,6 +33,7 @@ const socialProofs = [
   .testimonials-section {
     padding: 60px 20px;
     background-color: #fdf5f6;
+    overflow: hidden;
   }
 
   .heart-doodle {
@@ -32,67 +41,70 @@ const socialProofs = [
     font-weight: 400;
   }
 
-  .social-proof-carousel {
-    display: flex;
-    justify-content: flex-start;
-    gap: 20px;
+  .social-proof-marquee-container {
+    width: 100%;
+    overflow: hidden;
     margin-top: 50px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 20px;
-    /* Optional: Hide scrollbar for a cleaner look */
-    scrollbar-width: thin;
-    scrollbar-color: var(--primary-color) #fdf5f6;
+    padding: 20px 0;
+    position: relative;
   }
 
-  .social-proof-carousel::-webkit-scrollbar {
-    height: 8px;
+  .social-proof-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation: scrollMarquee 40s linear infinite;
   }
-  .social-proof-carousel::-webkit-scrollbar-track {
-    background: #fdf5f6;
-  }
-  .social-proof-carousel::-webkit-scrollbar-thumb {
-    background-color: var(--primary-color);
-    border-radius: 10px;
+
+  .social-proof-track:hover {
+    animation-play-state: paused;
   }
 
   .social-proof-img {
-    width: 200px; /* Reduced size */
+    width: 320px; 
     flex: 0 0 auto;
-    border-radius: 12px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     object-fit: contain;
-    border: 3px solid #fff;
-    scroll-snap-align: center;
+    border: 2px solid #fff;
+    transition: transform 0.3s ease;
   }
 
-  /* Adjustments for desktop screens to center them if they all fit */
-  @media (min-width: 900px) {
-    .social-proof-carousel {
-      justify-content: center;
-      overflow-x: hidden;
+  .social-proof-img:hover {
+    transform: scale(1.02);
+  }
+
+  @keyframes scrollMarquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Translate exactly half of the track since the content is duplicated */
+      transform: translateX(calc(-50% - 10px));
     }
   }
 
   /* Adjustments for mobile */
   @media (max-width: 768px) {
-    .social-proof-carousel {
-      padding-left: 20px;
-      padding-right: 20px;
+    .social-proof-marquee-container {
       margin-left: -20px;
       margin-right: -20px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; /* Firefox */
-      justify-content: flex-start;
+      width: calc(100% + 40px);
     }
-    
-    .social-proof-carousel::-webkit-scrollbar {
-      display: none; /* Safari and Chrome */
-    }
-    
     .social-proof-img {
-      width: 180px; /* Even smaller on mobile */
-      flex: 0 0 180px; 
+      width: 260px; 
+    }
+    .social-proof-track {
+      gap: 15px;
+      animation: scrollMarquee 30s linear infinite;
+    }
+    @keyframes scrollMarquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(-50% - 7.5px));
+      }
     }
   }
 </style>
